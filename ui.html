@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Glassmorphism Login - Rittik Gwala</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Background GIF */
+        .bg-gif {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* यहाँ तुम अपनी पसंद का कोई भी GIF URL डाल सकते हो */
+            background: url('download.jpeg') no-repeat center center;
+            background-size: cover;
+            z-index: -1;
+            filter: brightness(0.4); /* GIF को थोड़ा डार्क रखने के लिए ताकि टेक्स्ट दिखे */
+        }
+
+        .glass-login {
+            width: 380px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            padding: 40px;
+            color: white;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        /* Show/Hide Password Icon Positioning */
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            bottom: 12px;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.6);
+            transition: 0.3s;
+        }
+
+        .toggle-password:hover {
+            color: #fff;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #23a2f6;
+            color: #fff;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gif"></div>
+
+    <div class="glass-login">
+        <form>
+            <h3>Welcome</h3>
+            
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="rittik@cse.ai" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="passwordField" placeholder="Enter Password" required>
+                <i class="fa-solid fa-eye toggle-password" id="toggleIcon"></i>
+            </div>
+
+            <button type="submit">Login Now</button>
+        </form>
+    </div>
+
+    <script>
+        // JavaScript for Show/Hide Password
+        const passwordField = document.querySelector('#passwordField');
+        const toggleIcon = document.querySelector('#toggleIcon');
+
+        toggleIcon.addEventListener('click', function () {
+            // Toggle the type attribute
+            const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordField.setAttribute('type', type);
+            
+            // Toggle the eye icon
+            this.classList.toggle('fa-eye-slash');
+        });
+    </script>
+
+</body>
+</html>

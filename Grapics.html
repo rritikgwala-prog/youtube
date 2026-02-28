@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic Identity - Rittik Gwala</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.dots.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background-color: #050505;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* 3D Dots Background */
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Floating 3D Card */
+        .profile-card {
+            width: 350px;
+            padding: 50px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            color: white;
+            transition: 0.5s ease;
+            cursor: pointer;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border: 1px solid rgba(0, 212, 255, 0.5);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .img-bx {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+        }
+
+        .img-bx img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #050505;
+        }
+
+        h2 { font-size: 1.8rem; letter-spacing: 1px; margin-bottom: 5px; }
+        p { color: #00d2ff; font-size: 0.9rem; font-weight: bold; margin-bottom: 20px; }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .stats div h4 { font-size: 1.1rem; }
+        .stats div span { font-size: 0.7rem; color: #aaa; text-transform: uppercase; }
+
+        .btn {
+            margin-top: 30px;
+            display: inline-block;
+            padding: 12px 30px;
+            background: #fff;
+            color: #000;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+/* मोबाइल के लिए सेटिंग */
+@media (max-width: 480px) {
+    .profile-card {
+        width: 90%; /* कार्ड स्क्रीन के हिसाब से छोटा हो जाएगा */
+        padding: 30px 20px;
+    }
+    
+    .flip-card {
+        width: 100px;
+        height: 100px;
+    }
+}
+        
+        .btn:hover {
+            background: #00d2ff;
+            color: #fff;
+            box-shadow: 0 0 20px #00d2ff;
+        
+        }
+    </style>
+</head>
+<body>
+
+    <div id="canvas-bg"></div>
+
+    <div class="profile-card">
+        <div class="img-bx">
+            <img src="WhatsApp Image 2025-09-29 at 22.54.28_023c89a6.jpg" alt="Ritik Gwala">
+        </div>
+        <div class="flip-card">
+    <div class="flip-inner">
+        <div class="flip-front">
+            <img src="your-photo.jpg" alt="Front">
+        </div>
+        <div class="flip-back">
+            <i class="fa-solid fa-code" style="font-size: 50px; color: #00d2ff; margin-top: 30px;"></i>
+            <p style="font-size: 12px; margin-top: 10px;">CSE Student</p>
+        </div>
+    </div>
+</div>
+        <h2>Ritik Gwala</h2>
+        <p>BTech CSE (AI) Student</p>
+
+        <div class="stats">
+            <div>
+                <h4>182</h4>
+                <span>Days Streak</span>
+            </div>
+            <div>
+                <h4>50+</h4>
+                <span>Projects</span>
+            </div>
+            <div>
+                <h4>AI/ML</h4>
+                <span>Focus</span>
+            </div>
+        </div>
+
+        <a href="#" class="btn">View Portfolio</a>
+    </div>
+
+    <script>
+        // 3D Particles Effect
+        VANTA.DOTS({
+            el: "#canvas-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x00d2ff,
+            color2: 0xffffff,
+            backgroundColor: 0x50505,
+            size: 3.00,
+            spacing: 35.00,
+            showLines: false
+        })
+
+        // Card Tilt Logic (Optional but cool)
+        const card = document.querySelector('.profile-card');
+        document.addEventListener('mousemove', (e) => {
+            let xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            let yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+    </script>
+</body>
+</html>
